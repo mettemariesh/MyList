@@ -100,6 +100,40 @@ function setupPageToggle() {
     }));
 }
 
+
+// ── Theme switcher (colours + fonts only; see :root[data-theme] in style.css) ──
+
+(function setupThemeSwitcher() {
+    const THEMES = [
+        { id: 'newvegas',   label: 'New Vegas',    bar: '#161311' },
+        { id: 'borderlands', label: 'Borderlands 2', bar: '#262626' },
+        { id: 'og',         label: 'OG',           bar: '#f5f0eb' },
+        { id: 'ogdark',     label: 'OG Dark',      bar: '#161311' },
+    ];
+    const btn      = document.getElementById('theme-btn');
+    const nameEl   = document.getElementById('theme-name');
+    const metaEl   = document.querySelector('meta[name="theme-color"]');
+    if (!btn) return;
+
+    function applyTheme(id) {
+        const theme = THEMES.find(t => t.id === id) || THEMES[0];
+        document.documentElement.dataset.theme = theme.id;
+        nameEl.textContent = theme.label;
+        if (metaEl) metaEl.setAttribute('content', theme.bar);
+        try { localStorage.setItem('mylist-theme', theme.id); } catch {}
+        return theme;
+    }
+
+    let saved = null;
+    try { saved = localStorage.getItem('mylist-theme'); } catch {}
+    let current = applyTheme(saved);
+
+    btn.addEventListener('click', () => {
+        const next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+        current = applyTheme(next.id);
+    });
+})();
+
 setupPageToggle();
 
 // ── Grocery List ─────────────────────────────────────────────────────
@@ -190,8 +224,8 @@ function renderGroceries(items) {
                 li.innerHTML = `
                     <div class="item-checkbox ${item.completed ? 'checked' : ''}" data-id="${item.id}"></div>
                     <span class="item-text ${item.completed ? 'completed' : ''}">${escapeHtml(item.text)}</span>
-                    <button class="item-edit" data-id="${item.id}" title="Edit">✎</button>
-                    <button class="item-delete" data-id="${item.id}" title="Delete">×</button>
+                    <button class="item-edit" data-id="${item.id}" title="Edit"></button>
+                    <button class="item-delete" data-id="${item.id}" title="Delete"></button>
                 `;
             }
             listEl.appendChild(li);
@@ -415,8 +449,8 @@ function renderTodos(items) {
                         <span class="item-text ${allDone ? 'completed' : ''}">${escapeHtml(item.text)}</span>
                         ${todoProgressHtml(subtasks)}
                     </div>
-                    <button class="item-edit" data-id="${item.id}" title="Edit">✎</button>
-                    <button class="item-delete" data-id="${item.id}" title="Delete">×</button>
+                    <button class="item-edit" data-id="${item.id}" title="Edit"></button>
+                    <button class="item-delete" data-id="${item.id}" title="Delete"></button>
                 </div>
                 <ul class="subtask-list">
                     ${subtasks.map((s, i) => `
@@ -440,8 +474,8 @@ function renderTodos(items) {
                 <div class="todo-content">
                     <span class="item-text ${item.completed ? 'completed' : ''}">${textContent}</span>
                 </div>
-                <button class="item-edit" data-id="${item.id}" title="Edit">✎</button>
-                <button class="item-delete" data-id="${item.id}" title="Delete">×</button>
+                <button class="item-edit" data-id="${item.id}" title="Edit"></button>
+                <button class="item-delete" data-id="${item.id}" title="Delete"></button>
             `;
         }
         listEl.appendChild(li);
@@ -775,7 +809,7 @@ function renderProjects(items) {
                 : '';
 
             const calBtns = item.deadline
-                ? `<button class="item-cal" data-id="${item.id}" title="Add to calendar">🗓</button>`
+                ? `<button class="item-cal" data-id="${item.id}" title="Add to calendar"></button>`
                 : '';
 
             li.innerHTML = `
@@ -785,8 +819,8 @@ function renderProjects(items) {
                     ${metaHtml}
                 </div>
                 ${calBtns}
-                <button class="item-edit" data-id="${item.id}" title="Edit">✎</button>
-                <button class="item-delete" data-id="${item.id}" title="Delete">×</button>
+                <button class="item-edit" data-id="${item.id}" title="Edit"></button>
+                <button class="item-delete" data-id="${item.id}" title="Delete"></button>
             `;
         }
         listEl.appendChild(li);
@@ -1012,8 +1046,8 @@ function renderShopping(items) {
                         <td class="col-price">${lineTotal != null ? formatPrice(lineTotal) : '—'}</td>
                         <td class="col-qty">× ${qty}</td>
                         <td class="col-actions">
-                            <button class="item-edit"   data-id="${item.id}" title="Edit">✎</button>
-                            <button class="item-delete" data-id="${item.id}" title="Delete">×</button>
+                            <button class="item-edit"   data-id="${item.id}" title="Edit"></button>
+                            <button class="item-delete" data-id="${item.id}" title="Delete"></button>
                         </td>
                     </tr>`;
             }
@@ -1389,8 +1423,8 @@ function renderRecipes(items) {
 
                 li.innerHTML = `
                     <span class="item-text">${textContent}</span>
-                    <button class="item-edit" data-id="${item.id}" title="Edit">✎</button>
-                    <button class="item-delete" data-id="${item.id}" title="Delete">×</button>
+                    <button class="item-edit" data-id="${item.id}" title="Edit"></button>
+                    <button class="item-delete" data-id="${item.id}" title="Delete"></button>
                 `;
             }
             listEl.appendChild(li);

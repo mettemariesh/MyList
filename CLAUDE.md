@@ -23,13 +23,14 @@
 - All HTML output goes through `escapeHtml()` — never skip this
 
 ## Design rules
-Dark "Mojave desert" theme (Fallout: New Vegas inspired). Colours are hard-coded in `style.css`:
-- Background `#161311`; cards `#1f1b18` with a 1px `#2e2823` border (no shadows); stronger borders `#3a322b`; inputs `#171310`
-- Text: body `#eadfc8` (parchment), headings `#e8d9bc` (sand), muted `#9b9186`, placeholders `#8a7a62` italic
-- Accent: rust orange `#d27c45` (hover `#e0915c`) — buttons, checked boxes, links, progress bar. Text on accent backgrounds is dark `#1a1612`, never white
-- Secondary: Mojave teal `#7fb0a8` — "needs help" text, project deadlines, recipe step ingredient tags. Overdue/error red `#e0594a`
-- Fonts (Google Fonts): `Rye` for the page title, `Oswald` (uppercase, letter-spaced) for section titles and small labels, `Roboto Slab` for body text
-- Section cards: `border-radius: 16px`
+Four switchable themes (colours, fonts and icons only; layout is shared). All colours/fonts/icons in `style.css` are CSS variables (`--bg`, `--card`, `--accent`, `--font-body`, `--ic-edit`, …) defined per theme in `:root[data-theme="newvegas|borderlands|og|ogdark"]`. **Never hard-code a colour, font or icon in a rule — add/use a variable and define it in all four themes.**
+- `newvegas` (default): dark Mojave desert, Fallout: New Vegas inspired. Rust orange `#d27c45`, sand headings, teal secondary; fonts Rye / Oswald / Roboto Slab
+- `borderlands`: Borderlands 2 comic look. Yellow `#ffd400` on charcoal, thick black outlines + hard shadows, cyan secondary; fonts Bangers / Comic Neue
+- `og`: the original light brown (`#8b6f47` on `#f5f0eb`), Open Sans
+- `ogdark`: dark version of OG with a gold accent, Open Sans
+- Theme is stored in `localStorage` (`mylist-theme`), applied early by an inline script in `index.html` `<head>` and switched by the 🎨 button at the bottom of the page (`setupThemeSwitcher()` in `app.js`; add new themes to its `THEMES` list too)
+- Icons: section/tab icons are empty elements with `data-icon="groceries|buy|short|long|recipes"`; edit/delete/calendar buttons and checkmarks are empty/`::after` and get their glyph from `--ic-*`. Don't put emoji directly in markup
+- Section cards: `border-radius: 16px`, orange (accent) top edge
 - Input `font-size` must be `1rem` (≥16px) to prevent iOS auto-zoom
 - Currency formatted with Danish locale: `toLocaleString('da-DK', { style: 'currency', currency: 'DKK', minimumFractionDigits: 0, maximumFractionDigits: 0 })`
 - Prices stored as whole integers (use `Math.round(parseFloat(...))`)

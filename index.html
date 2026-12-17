@@ -5,11 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#161311">
+    <script>try{var t=localStorage.getItem('mylist-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
     <title>My Lists</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Roboto+Slab:wght@400;500;600;700&family=Rye&display=swap">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&family=Open+Sans:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Roboto+Slab:wght@400;500;600;700&family=Rye&display=swap">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -24,7 +25,7 @@
         <!-- Grocery List Section -->
         <div class="section" data-tab="groceries">
             <div class="section-header">
-                <span class="section-icon">🛒</span>
+                <span class="section-icon" data-icon="groceries"></span>
                 <span class="section-title">Grocery List</span>
                 <span class="item-count" id="grocery-count">—</span>
             </div>
@@ -41,7 +42,7 @@
         <!-- Shopping Overview Section -->
         <div class="section" data-tab="buy">
             <div class="section-header">
-                <span class="section-icon">🏠</span>
+                <span class="section-icon" data-icon="buy"></span>
                 <span class="section-title">Buy List</span>
                 <span class="item-count" id="shopping-count">—</span>
             </div>
@@ -63,7 +64,7 @@
         <!-- To Do Section -->
         <div class="section" data-tab="short">
             <div class="section-header">
-                <span class="section-icon">✅</span>
+                <span class="section-icon" data-icon="short"></span>
                 <span class="section-title">Short Term Projects</span>
                 <span class="item-count" id="todo-count">—</span>
             </div>
@@ -84,7 +85,7 @@
         <!-- Someday List Section -->
         <div class="section" data-tab="long">
             <div class="section-header">
-                <span class="section-icon">🌟</span>
+                <span class="section-icon" data-icon="long"></span>
                 <span class="section-title">Long Term Projects</span>
                 <span class="item-count" id="projects-count">—</span>
             </div>
@@ -109,7 +110,7 @@
         <!-- My Recipes Section -->
         <div class="section">
             <div class="section-header">
-                <span class="section-icon">🍳</span>
+                <span class="section-icon" data-icon="recipes"></span>
                 <span class="section-title">My Recipes</span>
                 <span class="item-count" id="recipe-count">—</span>
             </div>
@@ -151,7 +152,7 @@
         <a href="index.html" class="recipe-detail-back">← Back to My Recipes</a>
         <div class="section">
             <div class="section-header">
-                <span class="section-icon">🍳</span>
+                <span class="section-icon" data-icon="recipes"></span>
                 <span class="section-title" id="recipe-detail-title">Recipe</span>
             </div>
             <a href="#" class="recipe-detail-source-link" id="recipe-detail-source-link" target="_blank" rel="noopener noreferrer" hidden>View original recipe ↗</a>
@@ -160,16 +161,20 @@
     </div>
 
     <nav class="tab-bar" id="tab-bar" aria-label="Sections">
-        <button type="button" class="tab-btn" data-tab="groceries"><span class="tab-icon">🛒</span><span class="tab-label">Groceries</span></button>
-        <button type="button" class="tab-btn" data-tab="buy"><span class="tab-icon">🏠</span><span class="tab-label">Buy</span></button>
-        <button type="button" class="tab-btn" data-tab="short"><span class="tab-icon">✅</span><span class="tab-label">Short</span></button>
-        <button type="button" class="tab-btn" data-tab="long"><span class="tab-icon">🌟</span><span class="tab-label">Long</span></button>
-        <button type="button" class="tab-btn" data-tab="recipes"><span class="tab-icon">🍳</span><span class="tab-label">Recipes</span></button>
+        <button type="button" class="tab-btn" data-tab="groceries"><span class="tab-icon" data-icon="groceries"></span><span class="tab-label">Groceries</span></button>
+        <button type="button" class="tab-btn" data-tab="buy"><span class="tab-icon" data-icon="buy"></span><span class="tab-label">Buy</span></button>
+        <button type="button" class="tab-btn" data-tab="short"><span class="tab-icon" data-icon="short"></span><span class="tab-label">Short</span></button>
+        <button type="button" class="tab-btn" data-tab="long"><span class="tab-icon" data-icon="long"></span><span class="tab-label">Long</span></button>
+        <button type="button" class="tab-btn" data-tab="recipes"><span class="tab-icon" data-icon="recipes"></span><span class="tab-label">Recipes</span></button>
     </nav>
 
     <div class="status-bar" id="status">Connecting...</div>
 
-    <script type="module" src="app.js?v=2"></script>
+    <div class="theme-switch">
+        <button type="button" class="theme-btn" id="theme-btn" title="Switch design">🎨 <span id="theme-name">New Vegas</span></button>
+    </div>
+
+    <script type="module" src="app.js?v=4"></script>
 
 </body>
 
