@@ -64,6 +64,7 @@ h1 {
     padding: 20px;
     margin-bottom: 20px;
     border: 1px solid #2e2823;
+    border-top: 4px solid #d27c45;
 }
 
 .section-header {
@@ -875,10 +876,6 @@ h1 {
     display: flex;
     flex-direction: column;
     gap: 14px;
-}
-
-.section-new-recipe {
-    border-top: 4px solid #d27c45;
 }
 
 .recipe-card {
