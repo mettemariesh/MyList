@@ -4,6 +4,7 @@
 - Vanilla JS ES modules (no build step, no bundler)
 - Firebase Firestore via CDN (`https://www.gstatic.com/firebasejs/10.7.1/`)
 - Three files only: `index.html`, `style.css`, `app.js`
+- Cache busting: `index.html` loads `style.css?v=N` and `app.js?v=N`. **Bump `N` in both whenever `style.css` or `app.js` changes**, otherwise GitHub Pages' ~10 min cache (and browsers) keep serving the old files
 - Deployed as a static site (public GitHub repo `mettemariesh/MyList`); serve over HTTP to test locally
 
 ## Firestore collections
