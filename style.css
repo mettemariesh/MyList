@@ -1333,3 +1333,101 @@ h1 {
         text-transform: uppercase;
     }
 }
+
+/* ── Phone: give long names room (Buy List rows, project rows) ── */
+
+@media (max-width: 560px) {
+    /* Buy List: name on its own line, price/qty and actions underneath */
+    .shopping-table,
+    .shopping-table tbody {
+        display: block;
+    }
+
+    .shopping-table thead {
+        display: none;
+    }
+
+    .shopping-table tr.store-header,
+    .shopping-table tr.store-subtotal {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .shopping-table tr.store-header td {
+        flex: 1;
+    }
+
+    .shopping-table tbody tr:not(.store-header):not(.store-subtotal):not(.row-editing) {
+        display: grid;
+        grid-template-columns: 40px auto auto 1fr;
+        grid-template-areas:
+            "check name  name  name"
+            "check price qty   actions";
+        align-items: center;
+        column-gap: 10px;
+        padding: 8px 0;
+    }
+
+    .shopping-table td:nth-child(1) { grid-area: check; align-self: start; padding-top: 2px; }
+    .shopping-table .col-item       { grid-area: name; }
+    .shopping-table .col-price      { grid-area: price; }
+    .shopping-table .col-qty        { grid-area: qty; }
+    .shopping-table .col-actions    { grid-area: actions; }
+
+    .shopping-table .col-item {
+        padding: 0 !important;
+        line-height: 1.4;
+    }
+
+    .shopping-table .col-price,
+    .shopping-table .col-qty {
+        padding: 0 !important;
+        font-size: 0.9rem;
+    }
+
+    .shopping-table .col-actions {
+        padding: 0 !important;
+    }
+
+    .shopping-table .row-editing,
+    .shopping-table .row-editing td {
+        display: block;
+        width: 100%;
+    }
+
+    /* Project rows: text full width, buttons on a second line at the right */
+    .items-list > .item:has(.todo-content):not(.item-with-subtasks):not(.item-editing) {
+        display: grid;
+        grid-template-columns: 32px 1fr auto auto auto;
+        align-items: center;
+        column-gap: 12px;
+        row-gap: 0;
+        padding: 10px 0 4px;
+    }
+
+    .items-list > .item:has(.todo-content):not(.item-with-subtasks) > .item-checkbox {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: start;
+    }
+
+    .items-list > .item:has(.todo-content):not(.item-with-subtasks) > .todo-content {
+        grid-column: 2 / -1;
+        grid-row: 1;
+    }
+
+    .items-list > .item:has(.todo-content):not(.item-with-subtasks) > .item-cal    { grid-column: 3; grid-row: 2; }
+    .items-list > .item:has(.todo-content):not(.item-with-subtasks) > .item-edit   { grid-column: 4; grid-row: 2; }
+    .items-list > .item:has(.todo-content):not(.item-with-subtasks) > .item-delete { grid-column: 5; grid-row: 2; }
+}
+
+@media (max-width: 560px) {
+    .shopping-table tr.store-subtotal {
+        border-bottom: 2px solid #3a322b;
+    }
+
+    .shopping-table tr.store-subtotal td {
+        border-bottom: none;
+    }
+}
