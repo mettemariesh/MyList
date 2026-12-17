@@ -1321,11 +1321,11 @@ function recipeDetailsHtml(item) {
 function editRecipeFormHtml(item) {
     return `
         <div class="edit-form">
-            <input type="text" class="add-input" id="edit-recipe-text" value="${escapeHtml(item.text)}" maxlength="200">
-            <select class="add-input" id="edit-recipe-category">
+            <select class="add-input" id="edit-recipe-category" aria-label="Category">
                 <option value="dinner" ${item.category === 'dinner' ? 'selected' : ''}>Dinner</option>
                 <option value="baking" ${item.category === 'baking' ? 'selected' : ''}>Baking</option>
             </select>
+            <input type="text" class="add-input" id="edit-recipe-text" value="${escapeHtml(item.text)}" maxlength="200">
             <label class="link-toggle-label">
                 <input type="checkbox" id="edit-recipe-link-toggle" ${item.link ? 'checked' : ''}>
                 <span>Add original recipe link</span>

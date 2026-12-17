@@ -118,11 +118,12 @@
             </ul>
 
             <div class="recipe-add-form-new" id="recipe-form-new">
-                <input type="text" class="add-input" id="recipe-new-input" placeholder="Recipe name..." maxlength="200">
-                <select class="add-input" id="recipe-new-category">
+                <div class="recipe-new-heading">✚ New recipe</div>
+                <select class="add-input" id="recipe-new-category" aria-label="Category">
                     <option value="dinner">Dinner</option>
                     <option value="baking">Baking</option>
                 </select>
+                <input type="text" class="add-input" id="recipe-new-input" placeholder="Recipe name..." maxlength="200">
                 <label class="link-toggle-label">
                     <input type="checkbox" id="recipe-new-link-toggle">
                     <span>Add original recipe link</span>
