@@ -1290,3 +1290,38 @@ h1 {
         min-height: 44px;
     }
 }
+
+/* ── Swipe-to-delete (armed row) ── */
+
+@media (max-width: 560px) {
+    .items-list > .item,
+    .shopping-table tbody tr {
+        touch-action: pan-y;
+    }
+
+    .swipe-open {
+        background: rgba(224, 89, 74, 0.1);
+    }
+
+    .swipe-open .item-edit,
+    .swipe-open .item-cal {
+        display: none !important;
+    }
+
+    .swipe-open .item-delete {
+        font-size: 0;
+        background: #b8402f;
+        border-radius: 10px;
+        min-width: 72px !important;
+        padding: 0 8px !important;
+        color: #fff;
+    }
+
+    .swipe-open .item-delete::after {
+        content: 'Delete';
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.9rem;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+}

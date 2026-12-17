@@ -1588,3 +1588,46 @@ function setupRecipeDetailPage() {
 
 setupRecipes();
 setupRecipeDetailPage();
+
+// ── Swipe left to reveal Delete (touch) ──────────────────────────────
+// A left swipe on a row "arms" it: Edit hides and the × becomes a red
+// Delete button. Tapping that runs the normal delete handler, so a stray
+// swipe never deletes anything by itself. Swipe right or tap elsewhere to cancel.
+
+(function setupSwipeToDelete() {
+    const ROW = '.items-list > .item, .shopping-table tbody tr';
+    let startX = 0, startY = 0, startRow = null;
+
+    const disarmAll = except => {
+        document.querySelectorAll('.swipe-open').forEach(el => {
+            if (el !== except) el.classList.remove('swipe-open');
+        });
+    };
+
+    document.addEventListener('touchstart', e => {
+        const row = e.target.closest(ROW);
+        if (!row || e.target.closest('input, select, textarea') || !row.querySelector('.item-delete')) {
+            startRow = null;
+            if (!e.target.closest('.swipe-open')) disarmAll();
+            return;
+        }
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        startRow = row;
+        disarmAll(row);
+    }, { passive: true });
+
+    document.addEventListener('touchend', e => {
+        if (!startRow) return;
+        const t  = e.changedTouches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 2) {
+            startRow.classList.toggle('swipe-open', dx < 0);
+        }
+        startRow = null;
+    }, { passive: true });
+
+    document.addEventListener('touchcancel', () => { startRow = null; }, { passive: true });
+})();
