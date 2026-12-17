@@ -1106,3 +1106,187 @@ h1 {
     color: #d27c45;
     text-decoration-color: #d27c45;
 }
+
+/* ── Phone layout: bottom tab bar, sticky add bar, bigger touch targets ── */
+
+.tab-bar {
+    display: none;
+}
+
+/* Larger invisible tap area around the round checkboxes (all screen sizes) */
+.item-checkbox,
+.subtask-checkbox {
+    position: relative;
+}
+
+.item-checkbox::before,
+.subtask-checkbox::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+}
+
+@media (max-width: 560px) {
+    :root {
+        --tab-bar-h: 64px;
+    }
+
+    body {
+        padding-top: 16px;
+        padding-bottom: calc(var(--tab-bar-h) + 24px + env(safe-area-inset-bottom));
+    }
+
+    .page-toggle {
+        display: none;
+    }
+
+    .page-header {
+        margin-bottom: 16px;
+    }
+
+    /* One section at a time, chosen by the tab bar */
+    #page-lists .section[data-tab] {
+        display: none;
+    }
+
+    body[data-tab="groceries"] #page-lists .section[data-tab="groceries"],
+    body[data-tab="buy"]       #page-lists .section[data-tab="buy"],
+    body[data-tab="short"]     #page-lists .section[data-tab="short"],
+    body[data-tab="long"]      #page-lists .section[data-tab="long"] {
+        display: block;
+    }
+
+    .tab-bar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        background: #1f1b18;
+        border-top: 1px solid #3a322b;
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+
+    .tab-bar[hidden] {
+        display: none;
+    }
+
+    .tab-btn {
+        flex: 1;
+        min-height: var(--tab-bar-h);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        background: none;
+        border: none;
+        border-top: 3px solid transparent;
+        color: #9b9186;
+        font-family: 'Oswald', sans-serif;
+        cursor: pointer;
+        transition: color 0.2s, border-color 0.2s;
+    }
+
+    .tab-btn .tab-icon {
+        font-size: 1.3rem;
+        line-height: 1;
+        filter: grayscale(0.6);
+        opacity: 0.8;
+    }
+
+    .tab-btn .tab-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+    }
+
+    .tab-btn.active {
+        color: #d27c45;
+        border-top-color: #d27c45;
+    }
+
+    .tab-btn.active .tab-icon {
+        filter: none;
+        opacity: 1;
+    }
+
+    /* Sticky add bar for the single-line forms (grocery, short term) */
+    .grocery-add-form,
+    .todo-add-form:not(:has(#todo-subtasks-toggle:checked)) {
+        position: sticky;
+        bottom: calc(var(--tab-bar-h) + env(safe-area-inset-bottom));
+        z-index: 10;
+        background: #1f1b18;
+        padding: 12px 0 4px;
+        margin-top: 4px;
+        border-top: 1px solid #2e2823;
+    }
+
+    /* Bigger touch targets */
+    .item {
+        min-height: 52px;
+    }
+
+    .item-checkbox {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+    }
+
+    .subtask-checkbox {
+        width: 26px;
+        height: 26px;
+        min-width: 26px;
+    }
+
+    .subtask-item {
+        min-height: 36px;
+    }
+
+    .subtask-list {
+        padding-left: 44px;
+    }
+
+    .item-text {
+        font-size: 1rem;
+    }
+
+    .items-list .item-edit,
+    .items-list .item-delete,
+    .items-list .item-cal,
+    .shopping-table .item-edit,
+    .shopping-table .item-delete {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+        margin: -6px 0;
+        font-size: 1.25rem;
+    }
+
+    .add-input {
+        min-height: 48px;
+    }
+
+    .add-btn {
+        min-height: 48px;
+        min-width: 56px;
+    }
+
+    .edit-save-btn,
+    .edit-cancel-btn {
+        min-height: 48px;
+    }
+
+    .row-remove,
+    .subtask-row-remove {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}

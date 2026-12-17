@@ -55,27 +55,49 @@ function safeUrl(url) {
 // ── Page toggle ──────────────────────────────────────────────────────
 
 function setupPageToggle() {
-    const titleEl    = document.getElementById('page-title');
-    const toggleBtn  = document.getElementById('page-toggle');
+    const titleEl     = document.getElementById('page-title');
+    const toggleBtn   = document.getElementById('page-toggle');
     const listsPage   = document.getElementById('page-lists');
     const recipesPage = document.getElementById('page-recipes');
+    const tabBtns     = document.querySelectorAll('#tab-bar .tab-btn');
+    const TABS        = ['groceries', 'buy', 'short', 'long', 'recipes'];
+    let lastListTab   = 'groceries';
 
-    function showPage(page) {
-        const onRecipes = page === 'recipes';
+    // Tabs only change what is visible on phones (see style.css); on wider
+    // screens every list section stays visible and only lists/recipes switch.
+    function showTab(tab) {
+        if (!TABS.includes(tab)) tab = 'groceries';
+        const onRecipes = tab === 'recipes';
+        if (!onRecipes) lastListTab = tab;
+        document.body.dataset.tab = tab;
         listsPage.hidden   = onRecipes;
         recipesPage.hidden = !onRecipes;
-        titleEl.textContent  = onRecipes ? 'My Recipes' : 'My Lists';
+        titleEl.textContent   = onRecipes ? 'My Recipes' : 'My Lists';
         toggleBtn.textContent = onRecipes ? '/ My lists' : '/ My recipes';
-        try { localStorage.setItem('mylist-page', page); } catch {}
+        tabBtns.forEach(btn => {
+            const active = btn.dataset.tab === tab;
+            btn.classList.toggle('active', active);
+            if (active) btn.setAttribute('aria-current', 'page');
+            else btn.removeAttribute('aria-current');
+        });
+        try { localStorage.setItem('mylist-tab', tab); } catch {}
     }
 
-    let saved = 'lists';
-    try { saved = localStorage.getItem('mylist-page') || 'lists'; } catch {}
-    showPage(saved);
+    let saved = null;
+    try {
+        saved = localStorage.getItem('mylist-tab');
+        if (!saved && localStorage.getItem('mylist-page') === 'recipes') saved = 'recipes';
+    } catch {}
+    showTab(saved);
 
     toggleBtn.addEventListener('click', () => {
-        showPage(listsPage.hidden ? 'lists' : 'recipes');
+        showTab(listsPage.hidden ? lastListTab : 'recipes');
     });
+
+    tabBtns.forEach(btn => btn.addEventListener('click', () => {
+        showTab(btn.dataset.tab);
+        window.scrollTo(0, 0);
+    }));
 }
 
 setupPageToggle();
@@ -1532,6 +1554,7 @@ function setupRecipeDetailPage() {
     if (!id) return;
 
     document.getElementById('page-header').hidden        = true;
+    document.getElementById('tab-bar').hidden            = true;
     document.getElementById('page-lists').hidden          = true;
     document.getElementById('page-recipes').hidden        = true;
     document.getElementById('page-recipe-detail').hidden  = false;

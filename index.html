@@ -22,7 +22,7 @@
     <div class="page" id="page-lists">
 
         <!-- Grocery List Section -->
-        <div class="section">
+        <div class="section" data-tab="groceries">
             <div class="section-header">
                 <span class="section-icon">🛒</span>
                 <span class="section-title">Grocery List</span>
@@ -39,7 +39,7 @@
         </div>
 
         <!-- Shopping Overview Section -->
-        <div class="section">
+        <div class="section" data-tab="buy">
             <div class="section-header">
                 <span class="section-icon">🏠</span>
                 <span class="section-title">Buy List</span>
@@ -61,7 +61,7 @@
         </div>
 
         <!-- To Do Section -->
-        <div class="section">
+        <div class="section" data-tab="short">
             <div class="section-header">
                 <span class="section-icon">✅</span>
                 <span class="section-title">Short Term Projects</span>
@@ -82,7 +82,7 @@
         </div>
 
         <!-- Someday List Section -->
-        <div class="section">
+        <div class="section" data-tab="long">
             <div class="section-header">
                 <span class="section-icon">🌟</span>
                 <span class="section-title">Long Term Projects</span>
@@ -150,6 +150,14 @@
             <div id="recipe-detail-body"></div>
         </div>
     </div>
+
+    <nav class="tab-bar" id="tab-bar" aria-label="Sections">
+        <button type="button" class="tab-btn" data-tab="groceries"><span class="tab-icon">🛒</span><span class="tab-label">Groceries</span></button>
+        <button type="button" class="tab-btn" data-tab="buy"><span class="tab-icon">🏠</span><span class="tab-label">Buy</span></button>
+        <button type="button" class="tab-btn" data-tab="short"><span class="tab-icon">✅</span><span class="tab-label">Short</span></button>
+        <button type="button" class="tab-btn" data-tab="long"><span class="tab-icon">🌟</span><span class="tab-label">Long</span></button>
+        <button type="button" class="tab-btn" data-tab="recipes"><span class="tab-icon">🍳</span><span class="tab-label">Recipes</span></button>
+    </nav>
 
     <div class="status-bar" id="status">Connecting...</div>
 
