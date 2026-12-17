@@ -4,7 +4,7 @@
 - Vanilla JS ES modules (no build step, no bundler)
 - Firebase Firestore via CDN (`https://www.gstatic.com/firebasejs/10.7.1/`)
 - Three files only: `index.html`, `style.css`, `app.js`
-- Deployed as a static site; open directly in browser
+- Deployed as a static site (public GitHub repo `mettemariesh/MyList`); serve over HTTP to test locally
 
 ## Firestore collections
 | Collection | Fields |
@@ -22,16 +22,27 @@
 - All HTML output goes through `escapeHtml()` — never skip this
 
 ## Design rules
-- Primary colour: `#8b6f47` (warm brown); background: `#f5f0eb`; text: `#2d2d2d`
-- Section cards: white, `border-radius: 16px`, subtle shadow
+Dark "Mojave desert" theme (Fallout: New Vegas inspired). Colours are hard-coded in `style.css`:
+- Background `#161311`; cards `#1f1b18` with a 1px `#2e2823` border (no shadows); stronger borders `#3a322b`; inputs `#171310`
+- Text: body `#eadfc8` (parchment), headings `#e8d9bc` (sand), muted `#9b9186`, placeholders `#8a7a62` italic
+- Accent: rust orange `#d27c45` (hover `#e0915c`) — buttons, checked boxes, links, progress bar. Text on accent backgrounds is dark `#1a1612`, never white
+- Secondary: Mojave teal `#7fb0a8` — "needs help" text, project deadlines, recipe step ingredient tags. Overdue/error red `#e0594a`
+- Fonts (Google Fonts): `Rye` for the page title, `Oswald` (uppercase, letter-spaced) for section titles and small labels, `Roboto Slab` for body text
+- Section cards: `border-radius: 16px`
 - Input `font-size` must be `1rem` (≥16px) to prevent iOS auto-zoom
-- Touch targets for interactive elements: min ~40px on mobile
-- Mobile breakpoint: `560px`; safe-area insets already wired up in `body` padding
 - Currency formatted with Danish locale: `toLocaleString('da-DK', { style: 'currency', currency: 'DKK', minimumFractionDigits: 0, maximumFractionDigits: 0 })`
 - Prices stored as whole integers (use `Math.round(parseFloat(...))`)
+
+## Phone layout (≤ 560px)
+- Mobile breakpoint: `560px`; safe-area insets already wired up in `body` padding
+- A fixed **bottom tab bar** (`#tab-bar`, 5 tabs: Groceries / Buy / Short / Long / Recipes) shows one section at a time. Sections in `#page-lists` carry `data-tab`, and `setupPageToggle()` sets `body[data-tab]`, which CSS uses to show the matching section. The last tab is saved in `localStorage` (`mylist-tab`). On wider screens the tab bar is hidden and all list sections show as before; the header toggle still switches lists/recipes
+- The add form is **sticky** above the tab bar on the Grocery and Short Term lists only (the other forms are too tall)
+- Touch targets: rows ≥52px, checkboxes 32px with an extra invisible tap area, edit/delete buttons 44px, inputs/buttons 48px
+- **Swipe left** on a row (`.items-list > .item`, shopping table rows) "arms" it by adding `.swipe-open`: Edit hides and × becomes a red Delete button. Tapping it runs the normal delete handler, so a swipe alone never deletes. Handled by a touch-event IIFE at the end of `app.js`
+- Preview locally with `python3 -m http.server` — opening `index.html` via `file://` doesn't work because Chrome blocks the module script
 
 ## Pushing to GitHub
 Use the stored classic PAT (see memory `reference_github.md`):
 ```
-git -c credential.helper='' push https://x-access-token:<token>@github.com/Mette-Hansen/MyList.git main
+git -c credential.helper='' push https://x-access-token:<token>@github.com/mettemariesh/MyList.git main
 ```
