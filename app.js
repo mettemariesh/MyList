@@ -1454,6 +1454,7 @@ function setupRecipes() {
                 createdAt: serverTimestamp()
             });
             resetNewRecipeForm();
+            listEl.closest('.section').scrollIntoView({ behavior: 'smooth', block: 'start' });
         } catch (e) {
             setStatus('Failed to save recipe', true);
             console.error(e);
